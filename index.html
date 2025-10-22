@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Quantica</h1>
+      <p>Interactive one-qubit circuit playground with Bloch trajectory and measurement probabilities.</p>
+    </header>
+
+    <section class="layout">
+      <div class="workbench">
+        <div class="toolbar">
+          <label>Gate
+            <select id="gateSelect">
+              <option>H</option>
+              <option>X</option>
+              <option>Y</option>
+              <option>Z</option>
+              <option>S</option>
+              <option>T</option>
+            </select>
+          </label>
+          <button id="addGateBtn">Add Gate</button>
+          <button id="runBtn">Run Circuit</button>
+          <button id="stepBtn">Step</button>
+          <button id="randomBtn">Random Circuit</button>
+          <button id="clearBtn" class="danger">Clear</button>
+        </div>
+
+        <div id="gateTrack" class="gate-track"></div>
+
+        <div class="canvas-wrap">
+          <canvas id="blochCanvas" width="820" height="440"></canvas>
+          <canvas id="probCanvas" width="820" height="210"></canvas>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2>State Metrics</h2>
+        <div class="stats">
+          <article><span>Status</span><strong id="statusStat">idle</strong></article>
+          <article><span>Step</span><strong id="stepStat">0</strong></article>
+          <article><span>P(|0>)</span><strong id="p0Stat">1.000</strong></article>
+          <article><span>P(|1>)</span><strong id="p1Stat">0.000</strong></article>
+        </div>
+
+        <h2>Amplitudes</h2>
+        <pre id="ampView"></pre>
+
+        <h2>Bloch Coordinates</h2>
+        <pre id="blochView"></pre>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
